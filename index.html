@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>واژه‌بان | جست‌وجوی واژه</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="واژه‌بان، صفحهٔ اصلی">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M7 8.5c0-.83.67-1.5 1.5-1.5h16A1.5 1.5 0 0 1 26 8.5v15a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 7 23.5v-15Z" stroke="currentColor" stroke-width="1.7"/><path d="M11 12h11M11 16h8M11 20h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="23" cy="21" r="4" fill="#F7F8F5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <span class="brand-copy"><strong>واژه‌بان</strong><small>واژه‌نامهٔ فارسی</small></span>
+        </a>
+        <div class="topbar-meta"><span class="status-dot"></span><span id="load-status">در حال آماده‌سازی داده‌ها</span></div>
+      </header>
+
+      <main id="top">
+        <section class="intro">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span>برای کنجکاوها و واژه‌دوست‌ها</div>
+            <h1>هر واژه، <span>یک جهان.</span></h1>
+            <p>واژه را بنویس؛ معناها و برابرهای فارسی‌اش را کشف کن.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+            <span class="hero-glyph">و</span>
+            <span class="hero-chip chip-word">سرواژه</span>
+            <span class="hero-chip chip-meaning">برابر فارسی</span>
+            <span class="hero-spark">✳</span>
+          </div>
+        </section>
+
+        <section class="dataset-section" aria-label="انتخاب مجموعهٔ واژگان">
+          <div class="section-label"><span>مجموعهٔ واژگان</span><span class="label-rule"></span></div>
+          <div class="dataset-switch" role="tablist" aria-label="مجموعهٔ داده">
+            <button class="dataset-tab" id="tab-extended" type="button" role="tab" aria-selected="true" data-mode="extended">
+              <span class="tab-icon">ا</span><span class="tab-text"><strong>واژه‌بان گسترده</strong><small>همهٔ برابرهای ثبت‌شده</small></span><span class="tab-count" id="count-extended">—</span>
+            </button>
+            <button class="dataset-tab" id="tab-pos" type="button" role="tab" aria-selected="false" data-mode="pos">
+              <span class="tab-icon tab-icon-alt">ن</span><span class="tab-text"><strong>واژه‌بان برچسب‌دار</strong><small>همراه با نقش دستوری</small></span><span class="tab-count" id="count-pos">—</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="آمار مجموعهٔ انتخاب‌شده">
+          <article class="stat-card"><div class="stat-top"><span>سرواژه‌ها</span><span class="stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19M9 7h6M9 10h6"/></svg></span></div><div class="stat-bottom"><strong id="stat-words">—</strong><small>واژهٔ یکتا</small></div></article>
+          <article class="stat-card"><div class="stat-top"><span>برابرها</span><span class="stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span></div><div class="stat-bottom"><strong id="stat-translations">—</strong><small>معادل یکتا</small></div></article>
+          <article class="stat-card"><div class="stat-top"><span>ردیف‌های داده</span><span class="stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></div><div class="stat-bottom"><strong id="stat-rows">—</strong><small id="stat-detail">در این مجموعه</small></div></article>
+        </section>
+
+        <section class="explorer" aria-label="جست‌وجو در واژه‌ها">
+          <div class="explorer-heading">
+            <div><div class="section-label"><span>جست‌وجو در واژه‌ها</span><span class="label-rule"></span></div><p>واژه یا معنی را بنویس و نتیجه را ببین.</p></div>
+            <div class="explorer-tools">
+              <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false" title="نمایش واژه‌های نشان‌شده">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+                <span>نشان‌شده‌ها</span><span class="saved-count" id="saved-count">۰</span>
+              </button>
+              <div class="result-count" aria-live="polite"><strong id="result-count">۰</strong><span>نتیجه</span></div>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <label class="search-box" for="search-input">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="search-input" type="search" placeholder="جست‌وجوی واژه یا معنی..." autocomplete="off" />
+              <kbd>⌕</kbd>
+            </label>
+            <div class="pos-filter" id="pos-filter-group" hidden><div class="custom-select" id="pos-select">
+              <button class="pos-trigger" id="pos-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="pos-menu" aria-label="فیلتر نقش دستوری">
+                <span class="filter-caption">نقش دستوری</span><span id="pos-value">همهٔ نقش‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+              </button>
+              <div class="pos-menu" id="pos-menu" role="listbox" aria-label="نقش‌های دستوری" hidden>
+                <button class="pos-option" type="button" role="option" data-value="" data-label="همهٔ نقش‌ها"><span>همهٔ نقش‌ها</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="NOUN" data-label="اسم"><span>اسم</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="VERB" data-label="فعل"><span>فعل</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="ADJ" data-label="صفت"><span>صفت</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="ADV" data-label="قید"><span>قید</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="CCONJ" data-label="حرف ربط"><span>حرف ربط</span><span class="option-check" aria-hidden="true">✓</span></button>
+                <button class="pos-option" type="button" role="option" data-value="ADP" data-label="حرف اضافه"><span>حرف اضافه</span><span class="option-check" aria-hidden="true">✓</span></button>
+              </div>
+            </div></div>
+          </div>
+          <div class="table-wrap">
+            <table id="results-table" data-mode="extended">
+              <thead><tr><th class="favorite-col"><span class="sr-only">نشان‌شده</span></th><th class="col-number">ردیف</th><th>واژه</th><th>برابر فارسی</th><th class="col-pos">نقش دستوری</th></tr></thead>
+              <tbody id="results-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-icon">⌕</span><strong id="empty-title">واژه‌ای پیدا نشد</strong><p id="empty-copy">املای دیگری را امتحان کن یا فیلترها را تغییر بده.</p>
+            </div>
+          </div>
+          <div class="table-footer"><span id="page-summary">—</span><div class="pagination"><button id="prev-page" type="button" aria-label="صفحهٔ قبل" disabled>←</button><span id="page-label">۱ / ۱</span><button id="next-page" type="button" aria-label="صفحهٔ بعد" disabled>→</button></div></div>
+        </section>
+        <footer><span>واژه‌بان</span><span>ساخته‌شده برای دوست‌داران واژه</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
